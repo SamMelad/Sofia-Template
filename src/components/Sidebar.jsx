@@ -17,7 +17,7 @@ function Sidebar({ currentPage, setCurrentPage, isOpen, setIsOpen }) {
           <span className="logo-icon">S</span>
           <span className={`logo-text ${isOpen ? 'show' : ''}`}>Sofia</span>
         </div>
-        <button className="close-btn" onClick={() => setIsOpen(false)}>
+        <button className="close-btn" onClick={() => setIsOpen(false)} aria-label="Close menu">
           <FiX size={24} />
         </button>
       </div>
@@ -29,8 +29,14 @@ function Sidebar({ currentPage, setCurrentPage, isOpen, setIsOpen }) {
             <button
               key={item.id}
               className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
-              onClick={() => setCurrentPage(item.id)}
+              onClick={() => {
+                setCurrentPage(item.id)
+                if (window.innerWidth <= 768) {
+                  setIsOpen(false)
+                }
+              }}
               title={item.label}
+              aria-label={item.label}
             >
               <Icon size={20} className="nav-icon" />
               <span className={`nav-label ${isOpen ? 'show' : ''}`}>{item.label}</span>
